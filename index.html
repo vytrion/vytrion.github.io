@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="painting" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vytrion: Free Minecraft Mod for Fabric</title>
+<meta name="description" content="Vytrion is a free Minecraft client mod for Fabric, Java 1.21.11 to 26.3: 76 modules for PvP, finders and SMP, six menu themes and 33 kill animations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vytrion: Free Minecraft Mod for Fabric">
+<meta property="og:site_name" content="Vytrion">
+<meta property="og:url" content="https://vytrion.github.io/">
+<meta property="og:description" content="Vytrion is a free Minecraft client mod for Fabric, Java 1.21.11 to 26.3: 76 modules for PvP, finders and SMP, six menu themes and 33 kill animations.">
+<meta property="og:image" content="https://vytrion.github.io/share.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Vytrion menu in Minecraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vytrion: Free Minecraft Mod for Fabric">
+<meta name="twitter:description" content="Vytrion is a free Minecraft client mod for Fabric, Java 1.21.11 to 26.3: 76 modules for PvP, finders and SMP, six menu themes and 33 kill animations.">
+<meta name="twitter:image" content="https://vytrion.github.io/share.jpg">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="google-site-verification" content="uV-0KqJINj4Q417cjEfkAa7zyM4cP-RWssq4FtsYsLc">
+<link rel="canonical" href="https://vytrion.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a0a0a; --p-surface: #151515; --p-ink: #efefef; --p-muted: #8c8c8c;
+  --p-accent: #b11226; --p-accent-ink: #ffffff; --p-action: #b11226; --p-action-ink: #ffffff;
+  --p-inv-bg: #efefef; --p-inv-surface: #dcdcdc; --p-inv-ink: #0a0a0a; --p-inv-muted: #565656;
+  --p-inv-accent: #b11226; --p-inv-accent-ink: #ffffff; --p-inv-action: #b11226; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+
+/* download picker: a small dialog that asks for the version, then downloads the file */
+.dlpick { border: 0; padding: 0; background: transparent; color: #fff; max-width: calc(100vw - 32px); }
+.dlpick::backdrop { background: rgb(0 0 0 / .72); backdrop-filter: blur(4px); }
+.dlpick__box { width: min(440px, calc(100vw - 32px)); background: #141414; border: 1px solid rgb(255 255 255 / .12); border-radius: 16px; padding: 28px; box-shadow: 0 24px 80px rgb(0 0 0 / .6); }
+.dlpick[open] .dlpick__box { animation: dlpick-in .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes dlpick-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .dlpick[open] .dlpick__box { animation: none; } }
+.dlpick__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+.dlpick h2 { font-size: 24px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+.dlpick__x { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .14); background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.dlpick__x:hover { background: rgb(255 255 255 / .08); }
+.dlpick__sub { color: #c4c4c4; font-size: 15px; margin: 0 0 18px; }
+.dlpick fieldset { border: 0; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; }
+.dlpick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.dlpick__opt { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgb(255 255 255 / .14); border-radius: 10px; cursor: pointer; font-size: 16px; transition: border-color .15s, background .15s; }
+.dlpick__opt:hover { background: rgb(255 255 255 / .05); }
+.dlpick__opt:has(input:checked) { border-color: #b11226; background: rgb(177 18 38 / .14); }
+.dlpick__opt input { accent-color: #b11226; width: 18px; height: 18px; margin: 0; }
+.dlpick__opt small { margin-inline-start: auto; color: #8c8c8c; font-size: 13px; }
+.dlpick__go { width: 100%; justify-content: center; }
+.dlpick__go[disabled] { opacity: .45; cursor: not-allowed; }
+.dlpick__note { color: #8c8c8c; font-size: 13px; margin: 12px 0 0; text-align: center; }
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+/* the logo: the client's own mark (white on the dark page) */
+.nav__logo img, .footer__mark img { width: 30px; height: auto; display: block; }
+.nav__logo, .footer__mark { display: inline-flex; align-items: center; gap: 10px; }
+.ly-logo { display: inline-block; width: .82em; height: auto; vertical-align: -.08em; margin-inline: .04em; }
+
+/* the in-game menu, drawn as live HTML: see-through windows with thin rows, as Vytrion's Compact layout draws them */
+.vm { font: 400 13px/1.3 var(--font-text); color: #f1f1f1; }
+.vm__search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; margin: 0 auto 14px; width: min(320px, 100%);
+  border-radius: 8px; background: rgb(10 10 10 / .62); box-shadow: 0 0 0 1px rgb(255 255 255 / .14); color: #b9b9b9; }
+.vm__search svg { width: 14px; height: 14px; flex: none; }
+.vm__wins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.vm__win { border-radius: 8px; background: rgb(12 12 12 / .66); box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 18px 40px -24px rgb(0 0 0 / .9); overflow: hidden; }
+.vm__head { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; background: rgb(177 18 38 / .92); font-weight: 500; color: #fff; }
+.vm__head i { width: 12px; height: 12px; border-radius: 3px; background: rgb(255 255 255 / .85); flex: none; }
+.vm__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 26px; padding: 0 10px; color: #d6d6d6; white-space: nowrap; }
+.vm__row + .vm__row { border-top: 1px solid rgb(255 255 255 / .05); }
+.vm__row.is-on { color: #fff; }
+.vm__sw { width: 22px; height: 12px; border-radius: 99px; background: rgb(255 255 255 / .18); position: relative; flex: none; }
+.vm__sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: #9a9a9a; }
+.is-on .vm__sw { background: #b11226; } .is-on .vm__sw::after { left: 12px; background: #fff; }
+.hero__window .vm { padding-top: 4px; }
+@media (max-width: 1023px) { .vm__wins { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm__win:nth-child(n+4) { display: none; } }
+@media (max-width: 639px) { .vm__wins { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vm__win:nth-child(n+3) { display: none; } .vm__search { display: none; } }
+
+/* the settings window (section 2): the PvP window beside one module's settings */
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0; border-radius: var(--r-lg); overflow: hidden; background: #111; box-shadow: 0 0 0 1px var(--line); height: 100%; }
+.app__list { border-right: 1px solid rgb(255 255 255 / .07); padding: 14px; display: grid; align-content: start; gap: 2px; }
+.app__group { font-size: 13px; color: #8c8c8c; padding: 12px 10px 6px; }
+.app__item { display: flex; justify-content: space-between; align-items: center; height: 36px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: #d6d6d6; }
+.app__item.is-sel { background: rgb(255 255 255 / .07); color: #fff; }
+.app__body { padding: 28px 32px; display: grid; align-content: start; gap: 22px; }
+.app__title { display: flex; align-items: center; gap: 12px; font: 500 22px/1.2 var(--font-display); letter-spacing: -0.01em; color: #fff; }
+.app__title .vm__sw { margin-left: auto; transform: scale(1.4); transform-origin: right center; }
+.app__desc { margin: -12px 0 0; color: #a9a9a9; font-size: 15px; }
+.set { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .07); }
+.set__row { display: flex; justify-content: space-between; font-size: 14px; color: #e3e3e3; }
+.set__row b { font-weight: 500; font-family: var(--font-mono); color: #fff; }
+.set__bar { height: 6px; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; }
+.set__bar i { display: block; height: 100%; background: #b11226; }
+.set__keys { display: flex; gap: 8px; } .set__keys span { height: 30px; padding: 0 12px; border-radius: 6px; display: inline-flex; align-items: center; font: 500 13px/1 var(--font-mono); background: rgb(255 255 255 / .08); color: #fff; }
+@media (max-width: 1023px) { .app { grid-template-columns: 220px minmax(0, 1fr); } #menu .frame { height: 600px; } }
+@media (max-width: 639px) { .app { grid-template-columns: 1fr; } .app__list { display: none; } #menu .frame { height: 470px; } .app__body { padding: 20px; } }
+
+/* real screenshots: the menu in the hero, the clip, the windows in the cards */
+.hero__window--shot { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; border-radius: var(--r-lg); background: #7fa7e8; }
+.hero__window--shot .shot { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+/* the clips: one large, two stacked beside it; each frame is exactly 16:9, so no empty band */
+.clips { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-content: center; }
+.clip { border-radius: var(--r-lg); overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clip--main { grid-row: span 2; }
+@media (max-width: 1023px) { .clips { grid-template-columns: 1fr 1fr; } .clip--main { grid-column: 1 / -1; grid-row: auto; } }
+@media (max-width: 639px) { .clips { grid-template-columns: 1fr; gap: 12px; } }
+/* the windows: just the window, centred, no ground or frame around it */
+.wins { align-items: start; }
+.win-item h3 { margin: 0 0 var(--s-2); font-size: 20px; }
+.win-item p { margin: 0 0 var(--s-5); color: #c4c4c4; }
+.win { height: 420px; display: flex; align-items: flex-start; justify-content: center; }
+.win img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; display: block; }
+@media (max-width: 1023px) { .win { height: auto; } }
+@media (max-width: 639px) { .wins { grid-template-columns: 1fr 1fr; gap: 20px 14px; } .wins > .win-item { grid-column: auto; } .win img { max-height: none; width: 100%; } .wins h3 { font-size: 15px; } }
+/* the menu themes: two menus side by side, same height, centred */
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; align-content: center; }
+.themes img { width: 100%; height: auto; aspect-ratio: 920 / 420; object-fit: cover; object-position: top; border-radius: var(--r-lg); display: block; box-shadow: 0 0 0 1px rgb(255 255 255 / .12); }
+@media (max-width: 639px) { .themes { grid-template-columns: 1fr; } }
+/* the four module cards */
+#modules .panel { --p-h: 260px; }
+.mini { width: 100%; max-width: 360px; border-radius: 8px; background: rgb(12 12 12 / .9); box-shadow: 0 0 0 1px rgb(255 255 255 / .1); overflow: hidden; font: 400 13px/1.3 var(--font-text); color: #e6e6e6; }
+.mini .vm__row { height: 30px; font-size: 13px; }
+.mini__note { padding: 8px 10px; font-size: 13px; color: #a9a9a9; border-top: 1px solid rgb(255 255 255 / .06); }
+.mini__note b { color: #fff; font-weight: 500; }
+.sky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; }
+.sky span { height: 46px; border-radius: 6px; display: flex; align-items: flex-end; padding: 6px; font-size: 13px; color: #fff; }
+.sky .a { background: linear-gradient(170deg, #0b1d2c 20%, #1f8a6a 70%, #6be3b0); }
+.sky .g { background: radial-gradient(circle at 70% 30%, #e6dcff 0 2%, transparent 3%), radial-gradient(circle at 30% 60%, #fff 0 1.5%, transparent 2.5%), linear-gradient(160deg, #050814, #1b2a55 60%, #3a1d3a); }
+.sky .b { background: radial-gradient(circle at 72% 30%, #ff4b3e 0 12%, #7a0d12 13%, transparent 30%), linear-gradient(#120406, #3a0a0e); }
+.sky .s { background: linear-gradient(#f9a8c9, #d9467f 60%, #5a1230); }
+.sky .o { background: linear-gradient(#0a3b5c, #0f6c8c 60%, #1aa3b8); }
+.sky .h { background: linear-gradient(#f3b54a, #d07a1c 60%, #6b3a10); }
+@media (min-width: 640px) and (max-width: 1279px) { #modules .panel { --p-h: 220px; } }
+@media (max-width: 639px) { #modules .panel { --p-h: 150px; } #modules .win-item p { display: none; } }
+
+/* the statement moment: one big line */
+#animations .mo-lt__type { font: var(--display-weight) clamp(56px, 8.4vw, 136px)/0.98 var(--font-display); letter-spacing: var(--display-tracking-xl); margin: 0; max-width: 12ch; }
+#animations .section-head { max-width: none; }
+.anim-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+.anim-list li { height: 72px; padding: 0 18px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+@media (max-width: 1023px) { .anim-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .anim-list li { height: 64px; } }
+@media (max-width: 639px) { .anim-list li:nth-child(n+7) { display: none; } .anim-list li { height: 48px; padding: 0 12px; font-size: 15px; } }
+
+/* install: the mods folder and the downloads list */
+.folder { border-radius: var(--r-lg); background: #111; box-shadow: 0 0 0 1px var(--line); overflow: hidden; font: 400 14px/1.3 var(--font-mono); color: #d6d6d6; }
+.folder__bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); color: #9a9a9a; font-family: var(--font-text); font-size: 13px; }
+.folder__dots { display: flex; gap: 6px; } .folder__dots i { width: 10px; height: 10px; border-radius: 50%; background: #333; }
+.folder__row { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; }
+.folder__row + .folder__row { border-top: 1px solid rgb(255 255 255 / .05); }
+.folder__row em { margin-left: auto; font-style: normal; color: #8c8c8c; }
+.folder__row.is-new { background: rgb(177 18 38 / .16); color: #fff; }
+.folder__ic { width: 18px; height: 22px; border-radius: 3px; background: #3a3a3a; flex: none; }
+.is-new .folder__ic { background: #b11226; }
+.dl .rows__value a { font-weight: 500; }
+.dl > li { min-height: 64px; align-items: center; }
+#online .panel { --p-h: 520px; }
+@media (max-width: 1023px) { #online .panel { --p-h: 420px; } }
+@media (max-width: 639px) { #online .panel { --p-h: 300px; } }
+/* questions: the logo beside them */
+.faq__side { display: flex; flex-direction: column; gap: var(--s-6); }
+.faq__logo { width: 100%; max-width: 280px; height: auto; border-radius: var(--r-lg); }
+@media (max-width: 639px) { .faq__logo { max-width: 120px; } }
+/* tighter page: sections take their content height, not a full screen each */
+main > :is(section, .section):not(.hero, .section--hero), footer.closing { height: auto !important; min-height: 0 !important; padding: 64px 0 !important; }
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto !important; }
+@media (max-width: 639px) { main > :is(section, .section):not(.hero, .section--hero), footer.closing { padding: 44px 0 !important; } }
+main > :is(section, .section) > .wrap > .fill { flex: none !important; min-height: auto !important; }
+/* contrast and focus on the dark page */
+main .hero .hero-text .hero__c .hero__lead { color: #c4c4c4; }
+:focus-visible { outline-color: #fff; }
+/* the figures under the themes */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-8); }
+.stat .t-stat { margin: 0 0 var(--s-2); }
+.stat .t-small { margin: 0; }
+@media (max-width: 1023px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* the updates diagram */
+.dl-diagram { --p-h: 300px; height: var(--p-h); background: #141414 !important; box-shadow: 0 0 0 1px var(--line); }
+.dl-diagram::before, .dl-diagram::after { display: none !important; }
+@media (max-width: 639px) { .dl-diagram { --p-h: 260px; } }
+/* the two kill-animation clips */
+.anim-clips { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: var(--s-6); }
+#animations .mo-lt__type { font-size: clamp(56px, 7vw, 104px); }
+#animations .t-lead { margin-top: var(--s-3); }
+#animations .anim-list { margin-top: var(--s-5); gap: 10px; }
+#animations .anim-list li { height: 52px; }
+@media (max-width: 639px) { .anim-clips { grid-template-columns: 1fr; gap: 12px; } }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://vytrion.github.io/#website",
+   "url": "https://vytrion.github.io/",
+   "name": "Vytrion",
+   "alternateName": [
+    "Vytrion Cheat"
+   ],
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://vytrion.github.io/#app",
+   "name": "Vytrion",
+   "alternateName": [
+    "Vytrion Cheat"
+   ],
+   "description": "Vytrion is a free Minecraft client mod for Fabric, Java 1.21.11 to 26.3: 76 modules for PvP, finders and SMP, six menu themes and 33 kill animations.",
+   "url": "https://vytrion.github.io/",
+   "image": "https://vytrion.github.io/share.jpg",
+   "applicationCategory": "GameApplication",
+   "applicationSubCategory": "Minecraft mod",
+   "operatingSystem": "Windows, macOS, Linux (Minecraft Java Edition with Fabric)",
+   "softwareVersion": "2.281.2",
+   "softwareRequirements": "Minecraft Java Edition 1.21.11, 26.1.2, 26.2 or 26.3 with Fabric Loader and Fabric API",
+   "downloadUrl": "https://github.com/springames147-art/vytrion-cheat/releases/latest",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "76 modules in one menu",
+    "33 kill animations",
+    "Stash Finder, Player Finder, Mob Finder and Item Finder",
+    "Minimap and full-screen World Map",
+    "Mace, sword, crystal and totem PvP tools",
+    "Auto Craft and Inventory Layouts for SMP",
+    "Six menu colour themes",
+    "Signed automatic updates"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://vytrion.github.io/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Vytrion?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vytrion, also called Vytrion Cheat, is a free client mod for Minecraft Java with Fabric. It puts 76 modules for PvP, finders, SMP and visuals in one menu, plus 33 kill animations."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do I download Vytrion?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From the download list on this page. Each link is the latest Vytrion file for one Minecraft version, from the official Vytrion releases on GitHub."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it cost anything?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Vytrion is free, and every update is free."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a server ban me for it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Many servers forbid client mods with PvP or finder modules. Read the server's rules and turn off what it bans."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which versions does it run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Minecraft Java 1.21.11, 26.1.2, 26.2 and 26.3, with Fabric. There is no Forge or Bedrock version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which modules does Vytrion have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "76 modules in groups. PvP: Totem Refill, Slot Swap, Spear Mace, Crystal Hit, TP Reach (hit, break and place up to 22 blocks away), Shield Breaker (an axe hit through a raised shield, then straight back to your sword), Knockback Aim (every hit knocks the target toward the nearest lava, drop or void), Mace Dive (one key launches you with a wind charge and lands a full-height mace smash on the target), Anchor Trap (a respawn anchor blast over a player stuck in a hole), Auto Bunker (one key builds an obsidian bunker around you), Pearl Predictor (marks where every pearl someone throws will land), Pearl Catcher (throws a wind charge after your own pearl) and PvP bots for mace and crystal. Finders: Stash Finder, Player Finder, Mob Finder, Item Finder, New Chunks, Stronghold, which finds the End Portal from two Eye of Ender throws, and Seed Cracker, which works out a server's seed from structures in the loaded world (trial chambers, ancient cities, villages, ruined portals) and keeps a list of saved seeds per server. SMP: Auto Craft, Inventory Layouts, Auto Macro, Go to Waypoint, which walks, flies or steers a boat around land and walls to your waypoint, Printer, which builds a Litematica schematic for you and takes missing blocks from nearby chests, Mouse Takeover, which gives you the controls back from a bot the moment you move the mouse, Bot Brain, which keeps the work bots going (they swim up for air, eat when hungry, hit back at mobs and turn their head smoothly), a bot queue that runs your jobs one after the other, Speed Mine, which breaks blocks up to about 43% faster, and Auto Drain, which scoops up water and lava with an empty bucket. Movement: Elytra Boost, Fast Swim, Speed, Edge Sneak, Speed Bridge (places blocks under you as you walk, sprint-jump or jump up), Auto Boat Clutch, which drops a boat under you when you fall so you take no damage, Teleportation, which flings you up to 300 blocks to where you look, No Clip, which lets you walk through walls in creative and fly through blocks like spectator in your own world, Wind Charge Fly, which launches you with up to 5 wind charges in a row when you hold jump, each one higher, and bounces your elytra up into a long climb, Entity Control, which makes whatever you ride (a horse, a boat, a happy ghast and more) go at the speed you set and can make it fly, and more. Maps: a Minimap in the corner with real block colours and player faces, and a full-screen World Map on M, with cave layers. Waypoints switch between the Nether and the Overworld by themselves."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is in the Visuals menu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A second menu just for how the game looks: Custom Sky, Swing Trail, Weapon Glow, Hit Particles, Kill Effect, Target Ring, Player Aura, Jump Circles, Weather and Colour Filter, plus a custom crosshair and on-screen keys, armor and potion timers. Each one has its own switch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do updates reach me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At game start Vytrion checks for a new version, checks its signature and swaps the file when you close the game."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- type: software (site-kind software: a client mod for a game, sold as software with its own UI)
+     deal: hero centred, nav nav-centre (dealt nav-cards: no photographs, so dealt again to nav-centre),
+     close close-type, footer footer-dark (dealt footer-statement: a light slab under a dark page is not allowed),
+     rhythm space, buttons solid, mark: the client's own logo, palette black-crimson, type geist, radius soft
+     effect: painterly-landscape behind the menu in the hero
+     moments: liquid-type on #animations, counter-rolls on #themes (dealt 2nd: the page has eight sections)
+     diagram: timeline of how an update reaches you, in #download -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="img/logo-white.png" alt="" width="30" height="26">Vytrion</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#modules">Modules <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">In the menu</p>
+              <a href="#menu">Visuals<span>Sky, trails and hit effects</span></a>
+              <a href="#modules">Modules<span>PvP, finders, SMP, visuals</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">In game</p>
+              <a href="#animations">Animations<span>33 kills your friends see</span></a>
+              <a href="#download">Install<span>Three steps with Fabric</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#animations">Animations</a></div>
+      <div class="nav__item"><a class="nav__link" href="#download">Install</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#download" data-dl-open aria-haspopup="dialog">Download Vytrion</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#download"><span>Version 2.281.2</span><span class="muted">Minecraft 1.21.11 to 26.3</span></a>
+        <h1 id="hero-h"><img class="ly-logo" src="img/logo-white.png" alt="" width="160" height="137"> Vytrion, the Minecraft mod with 76 modules</h1>
+        <p class="hero__lead">Vytrion is a free Minecraft mod for Fabric, on Java 1.21.11 to 26.3. Right Shift opens one menu with PvP, movement, finders, SMP tools and visuals, each on its own switch.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#download" data-dl-open aria-haspopup="dialog">Download Vytrion<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#modules">See the modules</a></div>
+      </div>
+      <div class="hero__window hero__window--shot">
+        <img class="shot" src="img/menu.jpg" width="1217" height="794" alt="The Vytrion menu in game: windows for Mace, SMP, Crystal, Movement, TNT and carts, World, Totems and Render, with the modules that are on lit up" fetchpriority="high">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="menu-h">Vytrion clips from the game. <span class="muted">The menu, the Visuals sky, and Fake Player bots in two practice arenas.</span></h2>
+      </div>
+      <!-- the client's own clips (Medal, 10 Dec 2026) -->
+      <div class="clips fill">
+        <div class="clip clip--main"><video src="media/vytrion-clip.mp4" poster="media/vytrion-clip-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="Opening the Vytrion menu, then the Visuals menu, turning on the Pink dream sky and swinging a sword with a trail"></video></div>
+        <div class="clip"><video src="media/vytrion-arena.mp4" poster="media/vytrion-arena-poster.jpg" width="1278" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="The Fake Player sky arena: a wall of levers that make the bots spread out, walk in circles, float or hold totems"></video></div>
+        <div class="clip"><video src="media/vytrion-tower.mp4" poster="media/vytrion-tower-poster.jpg" width="1278" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="The Mace Tower arena: bots in a spiral inside a stone tower, practising mace hits"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="animations" aria-labelledby="animations-h">
+    <div class="wrap">
+      <div class="section-head" data-moment="liquid-type">
+        <h2 id="animations-h" class="mo-lt__type">33 kill animations</h2>
+        <p class="t-lead">Every Vytrion player on the same server sees your animation play, and you choose which of theirs you want to see.</p>
+      </div>
+      <!-- the client's own clips (Medal, 10 Dec 2026): two kill animations -->
+      <div class="anim-clips">
+        <div class="clip"><video src="media/vytrion-anim-dragon.mp4" poster="media/vytrion-anim-dragon-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="A Vytrion kill animation: a blue dragon circles up through a storm vortex around the defeated player, then crashes down in a burst of ice"></video></div>
+        <div class="clip"><video src="media/vytrion-anim-giant.mp4" poster="media/vytrion-anim-giant-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="A Vytrion kill animation: the sky turns purple with a galaxy, a dark giant rises behind the defeated player and strikes, and a purple beam ends it"></video></div>
+      </div>
+      <ul class="anim-list" aria-label="Ten of the 33 animations">
+        <li class="is-on">Convertible<span class="vm__sw"></span></li><li class="is-on">Slam dunk<span class="vm__sw"></span></li><li class="is-on">Rap battle<span class="vm__sw"></span></li><li class="is-on">Samurai<span class="vm__sw"></span></li><li class="is-on">Eclipse war<span class="vm__sw"></span></li>
+        <li>Violet fury<span class="vm__sw"></span></li><li class="is-on">Void titan<span class="vm__sw"></span></li><li>Storm dragon<span class="vm__sw"></span></li><li class="is-on">Giant anvil<span class="vm__sw"></span></li><li>Santa MF<span class="vm__sw"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="modules" aria-labelledby="modules-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="modules-h">Modules for fights and finding things. <span class="muted">One window per group.</span></h2>
+      </div>
+      <div class="grid wins">
+        <div class="win-item span-3">
+          <h3>The World window: Stash Finder</h3>
+          <p>Stash Finder marks chests through walls; Waypoints, Routes and Daily Backup keep track of your base.</p>
+          <div class="win"><img src="img/win-world.jpg" width="274" height="486" alt="The World window: Stash Finder, New Chunks, Anti Xray Anti, Coords Logger, Waypoints, Portal Waypoints, Routes, Daily Backup, Baritone, Vein Miner, Auto Tool, Auto Armor, Inventory Sort" loading="lazy"></div>
+        </div>
+        <div class="win-item span-3">
+          <h3>The Mace window: Slot Swap</h3>
+          <p>Slot Swap, Spear Mace and Stun Slam change items between hits, timed by one slider each.</p>
+          <div class="win"><img src="img/win-mace.jpg" width="274" height="288" alt="The Mace window: Stun Slam, Breach Swap, Mace Swap, Mace PvP Bot, Spear Mace, Slot Swap, Elytra Mace" loading="lazy"></div>
+        </div>
+        <div class="win-item span-3">
+          <h3>The SMP window: Auto Craft</h3>
+          <p>Auto Craft makes the missing parts first; Inventory Layouts puts every item back in its slot.</p>
+          <div class="win"><img src="img/win-smp.jpg" width="274" height="188" alt="The SMP window: Inventory Layouts, Auto Craft, Auto Macro, Go to Waypoint" loading="lazy"></div>
+        </div>
+        <div class="win-item span-3">
+          <h3>The Render window: Player Finder</h3>
+          <p>Player Finder shows names, armour and held items; Mob Finder, Item Finder and Trajectories mark the rest.</p>
+          <div class="win"><img src="img/win-render.jpg" width="274" height="322" alt="The Render window: Player Finder, Invisible ESP, Vytrion Friend, Mob Finder, Item Finder, Trajectories, No Darkness, Freecam" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="themes" aria-labelledby="themes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="themes-h">Menu themes in six colours. <span class="muted">Pick one with the pencil button; it changes every window at once.</span></h2>
+      </div>
+      <div class="themes fill">
+        <img src="img/menu-blue.jpg" width="920" height="420" alt="The Vytrion menu in a blue theme: Hitting, Sword, Mace and Crystal windows over the sky" loading="lazy">
+        <img src="img/menu-pink.jpg" width="1600" height="728" alt="The Vytrion menu in a pink glass theme: PvP, Movement, Render, World and Player windows with switches and settings buttons" loading="lazy">
+      </div>
+      <div class="stats" data-moment="counter-rolls">
+        <div class="stat"><p class="t-stat">76</p><p class="t-small muted">modules, each on its own switch</p></div>
+        <div class="stat"><p class="t-stat">33</p><p class="t-small muted">kill animations other players see</p></div>
+        <div class="stat"><p class="t-stat">6</p><p class="t-small muted">menu colour themes</p></div>
+        <div class="stat"><p class="t-stat">4</p><p class="t-small muted">Minecraft versions, 1.21.11 to 26.3</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="download-h">Install in three steps</h2>
+          <ol class="steps">
+            <li>Install Fabric Loader and Fabric API for your Minecraft version.</li>
+            <li>Download the Vytrion file for the same version and put it in the mods folder.</li>
+            <li>Start the game and press Right Shift.</li>
+          </ol>
+          <p class="t-small muted">Updates download by themselves and install when you close the game.</p>
+        </div>
+        <div class="span-7 start-6 stack-6">
+          <div class="panel dl-diagram"><div class="dg" data-diagram><script type="application/json">{"layout":"timeline","alt":"How a Vytrion update reaches you: a new version is published on GitHub, downloaded at game start, its signature checked, and the file swapped when you close the game.","steps":[{"label":"New version","sub":"GitHub release","icon":"github"},{"label":"Downloaded","sub":"at game start","icon":"ui:download"},{"label":"Signature checked","sub":"signed file","icon":"ui:shield-check"},{"label":"Swapped","sub":"when you close the game","icon":"ui:refresh-cw"}]}</script></div></div>
+          <ul class="rows dl" aria-label="Downloads">
+            <li><span class="rows__name">Minecraft 26.3</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.3.jar">Download for 26.3</a></span></li>
+            <li><span class="rows__name">Minecraft 26.2</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.2.jar">Download for 26.2</a></span></li>
+            <li><span class="rows__name">Minecraft 26.1.2</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.1.2.jar">Download for 26.1.2</a></span></li>
+            <li><span class="rows__name">Minecraft 1.21.11</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-1.21.11.jar">Download for 1.21.11</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4 faq__side">
+          <h2 id="faq-h">Questions before you install Vytrion</h2>
+          <img class="faq__logo" src="img/logo-520.png" width="520" height="520" alt="The Vytrion logo: a white V with wings" loading="lazy">
+        </div>
+      <div class="faq span-7 start-6">
+        <div class="faq__item"><h3>What is Vytrion?</h3><p>Vytrion, also called Vytrion Cheat, is a free client mod for Minecraft Java with Fabric. It puts 76 modules for PvP, finders, SMP and visuals in one menu, plus 33 kill animations.</p></div>
+        <div class="faq__item"><h3>Where do I download Vytrion?</h3><p>From the download list on this page. Each link is the latest Vytrion file for one Minecraft version, from the official Vytrion releases on GitHub.</p></div>
+        <div class="faq__item"><h3>Does it cost anything?</h3><p>No. Vytrion is free, and every update is free.</p></div>
+        <div class="faq__item"><h3>Can a server ban me for it?</h3><p>Yes. Many servers forbid client mods with PvP or finder modules. Read the server's rules and turn off what it bans.</p></div>
+        <div class="faq__item"><h3>Which versions does it run on?</h3><p>Minecraft Java 1.21.11, 26.1.2, 26.2 and 26.3, with Fabric. There is no Forge or Bedrock version.</p></div>
+        <div class="faq__item"><h3>Which modules does Vytrion have?</h3><p>76 modules in groups. PvP: Totem Refill, Slot Swap, Spear Mace, Crystal Hit, TP Reach (hit, break and place up to 22 blocks away), Shield Breaker (an axe hit through a raised shield, then straight back to your sword), Knockback Aim (every hit knocks the target toward the nearest lava, drop or void), Mace Dive (one key launches you with a wind charge and lands a full-height mace smash on the target), Anchor Trap (a respawn anchor blast over a player stuck in a hole), Auto Bunker (one key builds an obsidian bunker around you), Pearl Predictor (marks where every pearl someone throws will land), Pearl Catcher (throws a wind charge after your own pearl) and PvP bots for mace and crystal. Finders: Stash Finder, Player Finder, Mob Finder, Item Finder, New Chunks, Stronghold, which finds the End Portal from two Eye of Ender throws, and Seed Cracker, which works out a server's seed from structures in the loaded world (trial chambers, ancient cities, villages, ruined portals) and keeps a list of saved seeds per server. SMP: Auto Craft, Inventory Layouts, Auto Macro, Go to Waypoint, which walks, flies or steers a boat around land and walls to your waypoint, Printer, which builds a Litematica schematic for you and takes missing blocks from nearby chests, Mouse Takeover, which gives you the controls back from a bot the moment you move the mouse, Bot Brain, which keeps the work bots going (they swim up for air, eat when hungry, hit back at mobs and turn their head smoothly), a bot queue that runs your jobs one after the other, Speed Mine, which breaks blocks up to about 43% faster, and Auto Drain, which scoops up water and lava with an empty bucket. Movement: Elytra Boost, Fast Swim, Speed, Edge Sneak, Speed Bridge (places blocks under you as you walk, sprint-jump or jump up), Auto Boat Clutch, which drops a boat under you when you fall so you take no damage, Teleportation, which flings you up to 300 blocks to where you look, No Clip, which lets you walk through walls in creative and fly through blocks like spectator in your own world, Wind Charge Fly, which launches you with up to 5 wind charges in a row when you hold jump, each one higher, and bounces your elytra up into a long climb, Entity Control, which makes whatever you ride (a horse, a boat, a happy ghast and more) go at the speed you set and can make it fly, and more. Maps: a Minimap in the corner with real block colours and player faces, and a full-screen World Map on M, with cave layers. Waypoints switch between the Nether and the Overworld by themselves.</p></div>
+        <div class="faq__item"><h3>What is in the Visuals menu?</h3><p>A second menu just for how the game looks: Custom Sky, Swing Trail, Weapon Glow, Hit Particles, Kill Effect, Target Ring, Player Aura, Jump Circles, Weather and Colour Filter, plus a custom crosshair and on-screen keys, armor and potion timers. Each one has its own switch.</p></div>
+        <div class="faq__item"><h3>How do updates reach me?</h3><p>At game start Vytrion checks for a new version, checks its signature and swaps the file when you close the game.</p></div>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Download Vytrion for your version</h2>
+        <p>Free, for Minecraft Java 1.21.11 to 26.3 with Fabric.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#download" data-dl-open aria-haspopup="dialog">Download Vytrion<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="#top"><img src="img/logo-white.png" alt="" width="30" height="26">Vytrion</a>
+          <p class="footer__lede">A free client mod for Minecraft Java, with one menu for every module.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Mod</h3><ul><li><a href="#menu">Visuals</a></li><li><a href="#modules">Modules</a></li><li><a href="#animations">Animations</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Install</h3><ul><li><a href="#download">Downloads</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Vytrion</span>
+        <span class="t-small muted">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="dlpick" id="dlpick" aria-labelledby="dlpick-h">
+  <div class="dlpick__box">
+    <div class="dlpick__head"><h2 id="dlpick-h">Download Vytrion</h2><button type="button" class="dlpick__x" data-dl-close aria-label="Close">&times;</button></div>
+    <p class="dlpick__sub">Pick your Minecraft version.</p>
+    <fieldset><legend>Minecraft version</legend>
+      <label class="dlpick__opt"><input type="radio" name="dlver" value="26.3"> Minecraft 26.3<small>Newest</small></label>
+      <label class="dlpick__opt"><input type="radio" name="dlver" value="26.2"> Minecraft 26.2</label>
+      <label class="dlpick__opt"><input type="radio" name="dlver" value="26.1.2"> Minecraft 26.1.2</label>
+      <label class="dlpick__opt"><input type="radio" name="dlver" value="1.21.11"> Minecraft 1.21.11</label>
+      </fieldset>
+    <button type="button" class="btn btn--primary dlpick__go" id="dlpick-go" disabled>Download</button>
+    <p class="dlpick__note">Needs Fabric Loader and Fabric API. Put the file in your mods folder.</p>
+  </div>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('dlpick');if(!d||!d.showModal)return;
+const go=document.getElementById('dlpick-go'),B='https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-';
+document.querySelectorAll('[data-dl-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();d.showModal();(d.querySelector('input:checked')||d.querySelector('input')).focus();}));
+d.addEventListener('change',()=>{go.disabled=!d.querySelector('input:checked');});
+d.querySelector('[data-dl-close]').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close();});
+go.addEventListener('click',()=>{const v=d.querySelector('input:checked');if(!v)return;const a=document.createElement('a');a.href=B+v.value+'.jar';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>d.close(),400);});
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
