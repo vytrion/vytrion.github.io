@@ -68,6 +68,7 @@
 .dlpick__opt small { margin-inline-start: auto; color: #8c8c8c; font-size: 13px; }
 .dlpick__go { width: 100%; justify-content: center; }
 .dlpick__go[disabled] { opacity: .45; cursor: not-allowed; }
+.dlpick__alt { margin-top: 8px; }
 .dlpick__note { color: #8c8c8c; font-size: 13px; margin: 12px 0 0; text-align: center; }
 </style>
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
@@ -487,10 +488,10 @@ main .hero .hero-text .hero__c .hero__lead { color: #c4c4c4; }
         <div class="span-7 start-6 stack-6">
           <div class="panel dl-diagram"><div class="dg" data-diagram><script type="application/json">{"layout":"timeline","alt":"How a Vytrion update reaches you: a new version is published on GitHub, downloaded at game start, its signature checked, and the file swapped when you close the game.","steps":[{"label":"New version","sub":"GitHub release","icon":"github"},{"label":"Downloaded","sub":"at game start","icon":"ui:download"},{"label":"Signature checked","sub":"signed file","icon":"ui:shield-check"},{"label":"Swapped","sub":"when you close the game","icon":"ui:refresh-cw"}]}</script></div></div>
           <ul class="rows dl" aria-label="Downloads">
-            <li><span class="rows__name">Minecraft 26.3</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.3.jar">Download for 26.3</a></span></li>
-            <li><span class="rows__name">Minecraft 26.2</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.2.jar">Download for 26.2</a></span></li>
-            <li><span class="rows__name">Minecraft 26.1.2</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.1.2.jar">Download for 26.1.2</a></span></li>
-            <li><span class="rows__name">Minecraft 1.21.11</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-1.21.11.jar">Download for 1.21.11</a></span></li>
+            <li><span class="rows__name">Minecraft 26.3</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.3.jar">Download for 26.3</a> · <a class="link" href="files/vytrion-26.3.jar" download>backup</a></span></li>
+            <li><span class="rows__name">Minecraft 26.2</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.2.jar">Download for 26.2</a> · <a class="link" href="files/vytrion-26.2.jar" download>backup</a></span></li>
+            <li><span class="rows__name">Minecraft 26.1.2</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-26.1.2.jar">Download for 26.1.2</a> · <a class="link" href="files/vytrion-26.1.2.jar" download>backup</a></span></li>
+            <li><span class="rows__name">Minecraft 1.21.11</span><span class="rows__value"><a class="link" href="https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-1.21.11.jar">Download for 1.21.11</a> · <a class="link" href="files/vytrion-1.21.11.jar" download>backup</a></span></li>
           </ul>
         </div>
       </div>
@@ -557,17 +558,19 @@ main .hero .hero-text .hero__c .hero__lead { color: #c4c4c4; }
       <label class="dlpick__opt"><input type="radio" name="dlver" value="1.21.11"> Minecraft 1.21.11</label>
       </fieldset>
     <button type="button" class="btn btn--primary dlpick__go" id="dlpick-go" disabled>Download</button>
-    <p class="dlpick__note">Needs Fabric Loader and Fabric API. Put the file in your mods folder.</p>
+    <button type="button" class="btn btn--secondary dlpick__go dlpick__alt" id="dlpick-alt" disabled>Backup download</button>
+    <p class="dlpick__note">Download not starting or the connection resets? Use Backup download.<br>Needs Fabric Loader and Fabric API. Put the file in your mods folder.</p>
   </div>
 </dialog>
 <script>
 (()=>{const d=document.getElementById('dlpick');if(!d||!d.showModal)return;
-const go=document.getElementById('dlpick-go'),B='https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-';
+const go=document.getElementById('dlpick-go'),alt=document.getElementById('dlpick-alt'),B='https://github.com/springames147-art/vytrion-cheat/releases/latest/download/cheat-client-',M='files/vytrion-';
 document.querySelectorAll('[data-dl-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();d.showModal();(d.querySelector('input:checked')||d.querySelector('input')).focus();}));
-d.addEventListener('change',()=>{go.disabled=!d.querySelector('input:checked');});
+d.addEventListener('change',()=>{go.disabled=alt.disabled=!d.querySelector('input:checked');});
 d.querySelector('[data-dl-close]').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close();});
-go.addEventListener('click',()=>{const v=d.querySelector('input:checked');if(!v)return;const a=document.createElement('a');a.href=B+v.value+'.jar';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>d.close(),400);});
+const dl=b=>()=>{const v=d.querySelector('input:checked');if(!v)return;const a=document.createElement('a');a.href=b+v.value+'.jar';a.rel='noopener';if(b===M)a.download='vytrion-'+v.value+'.jar';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>d.close(),400);};
+go.addEventListener('click',dl(B));alt.addEventListener('click',dl(M));
 })();
 </script>
 <script type="module" src="assets/system.js"></script>
